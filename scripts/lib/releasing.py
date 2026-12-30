@@ -14,7 +14,7 @@ from lib.common import command_exists, die, log, run_command
 
 # "[FunPace] Marine Base G-8 01 - The Ghosting Merry [Dual Audio][...]" ->
 # series "Marine Base G-8", number "01", title "The Ghosting Merry".
-EPISODE_NAME_PATTERN = re.compile(r"^(?P<series>.+?) (?P<number>\d+) - (?P<title>.+)$")
+EPISODE_NAME_PATTERN = re.compile(r"^(?P<series>.+?) (?P<number>\d+(?:\.\d+)?) - (?P<title>.+)$")
 
 
 def parse_episode_name(cut_video: str) -> tuple[str, str, str]:

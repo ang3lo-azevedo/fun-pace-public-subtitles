@@ -20,7 +20,7 @@ There are two ways this repo fills that gap, and they're not equally preferred:
   - [Manual lines](#manual-lines)
   - [Multiple source episodes](#multiple-source-episodes)
   - [OP (Opening) handling](#op-opening-handling)
-  - [Known manual fixes (episode 01 only)](#known-manual-fixes-episode-01-only)
+  - [Known manual fixes](#known-manual-fixes)
   - [Subtitle track naming](#subtitle-track-naming)
   - [Adding a new episode](#adding-a-new-episode)
   - [Releasing an episode](#releasing-an-episode)
@@ -43,7 +43,7 @@ There are two ways this repo fills that gap, and they're not equally preferred:
 - [input/source-episodes/](input/source-episodes/): the uncut original episode(s) a Fun Pace release was cut down from, only kept for releases we actually have a matching one for. Their own embedded subtitle track is what gets retimed (see "Subtitle retiming" below). No separate subtitle file is needed.
 - [input/styles/](input/styles/): style reference ASS files.
   - `jaya 01 en.ass`: default style reference for dialogue (`Main-207-`, `Narrator-207-`, etc.). No OP styles here.
-  - `Hikari e.ass`, `Bon Voyage.ass`: optional OP lyrics sources for `retime --op-from` (one per opening), from [One Pace](https://github.com/one-pace/one-pace-public-subtitles/), providing both the translated text (romaji + English) and the `Karaoke`/`Translation` style definitions for song lyrics.
+  - `Believe in Wonderland.ass`, `Hikari e.ass`, `Bon Voyage.ass`: optional OP lyrics sources for `retime --op-from` (one per opening), from [One Pace](https://github.com/one-pace/one-pace-public-subtitles/), providing both the translated text (romaji + English) and the `Karaoke`/`Translation` style definitions for song lyrics.
 - [input/fonts/](input/fonts/): fonts attached during mux. All sourced from the One Pace repo (`main/Other/Common Fonts/`).
 - [output/episodes/](output/episodes/): one folder per episode holding both the generated ASS and the muxed MKV.
 - `data/manual-lines/`: hand-written subtitle lines per cut, for the few spots `retime` can't cover (see "Manual lines" below). Create it when first needed.
@@ -163,6 +163,7 @@ Pass `--op-from` with a One Pace opening file to get exactly what One Pace's own
 
 | Opening | Episodes | Reference |
 |---------|----------|-----------|
+| Believe in Wonderland | 48-115 | `input/styles/Believe in Wonderland.ass` |
 | Hikari E | 116-168 | `input/styles/Hikari e.ass` |
 | BON VOYAGE! | 169-206 | `input/styles/Bon Voyage.ass` |
 
@@ -175,14 +176,23 @@ How the reference is lined up with the cut:
 
 If the reference has no `sync` line, or no scene change is found there, the rough offset is used and a warning is printed. If the source has no translated OP lines to line up with, the OP is left out with a warning. A reference without effect lines falls back to its plain lyric lines.
 
-### Known manual fixes (episode 01 only)
+### Known manual fixes
 
-Two subtitle lines in episode 01 could not be resolved automatically. Both were found with the earlier block-offset placement and have not been re-checked against per-line placement:
+Two subtitle lines in Straw Hats Daily episode 01 could not be resolved automatically. Both were found with the earlier block-offset placement and have not been re-checked against per-line placement:
 
 1. **"page 1,254" → "which you said was the most difficult!"**: the EDL maps the source time for "page 1,254" to the correct cut position, but the adjacent "which you said" line is the correct one for that scene. A sed replacement is applied post-generation.
 2. **"But it was a pretty good day"**: this line is in the source's preview chapter (1385-1418s) which has no matching EDL block. It's manually appended at the correct cut timestamp.
 
 Both fixes were applied by hand after generation.
+
+These lines were placed where they aren't spoken (weak audio match, and out of order with the lines around them), so they were deleted from the output by hand. Running `retime` again brings them back:
+
+| Cut | Time | Line |
+|-----|------|------|
+| Warship Island 01 | 16:50.10 | What? |
+| Warship Island 01 | 17:10.34 | We've entered the Calm Belt!! |
+| Warship Island 02 | 3:13.99 | Yes! |
+| Warship Island 04 | 6:39.73 | In the name of the Nelson Fleet, we won't let you break through here! |
 
 ### Subtitle track naming
 

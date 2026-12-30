@@ -48,7 +48,9 @@ def choose_ass_subtitle_stream(input_video: str, env: dict[str, str]) -> int:
             value += 100
         if language in {"eng", "en", "english"}:
             value += 20
-        if "sign" in title:
+        # Signs only, not the dialogue. Forced tracks can come first and be titled in any language
+        # ("Forzados" on the A&C releases, next to "Completos").
+        if any(word in title for word in ("sign", "forced", "forz", "forç")):
             value -= 10
 
         idx = int(stream.get("index", 10**9))
