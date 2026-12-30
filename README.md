@@ -193,6 +193,7 @@ These lines were placed where they aren't spoken (weak audio match, and out of o
 | Warship Island 01 | 17:10.34 | We've entered the Calm Belt!! |
 | Warship Island 02 | 3:13.99 | Yes! |
 | Warship Island 04 | 6:39.73 | In the name of the Nelson Fleet, we won't let you break through here! |
+| Marine Base G-8 01 | 24:58.35 | So you guys are the Murray Brothers?! |
 
 ### Subtitle track naming
 
